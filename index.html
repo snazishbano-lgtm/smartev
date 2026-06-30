@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart EV</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .first {
+            width: 100%;
+            min-height: 100vh;
+            background-image: url("images/desk_view.png");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        @media (max-width: 768px) {
+            .first {
+                min-height: 100vh;
+                background-image: url("images/mobile_view.png");
+                background-size: contain;
+                /* Shows the entire image */
+                background-position: top center;
+                background-repeat: no-repeat;
+                /* background-color: #000; */
+                /* Fills empty space */
+            }
+        }
+
+        If html,
+        body {
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .main {
+            width: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 60px;
+        }
+
+        /* Row Layout */
+        .row {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .row-reverse {
+            flex-direction: row-reverse;
+        }
+
+        .col-text {
+            flex: 1;
+        }
+
+        .col-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .col-image img {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            border-radius: 4px;
+        }
+
+        /* Typography & Details */
+        h1 {
+            font-size: 2rem;
+            color: #111;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            font-weight: 800;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            color: #000;
+            margin-bottom: 15px;
+        }
+
+        h3 {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: #444;
+            margin-bottom: 20px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            color: #444;
+            text-align: justify;
+        }
+
+        .brand-highlight {
+            font-weight: bold;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-top: 25px;
+            color: #000;
+        }
+
+        .cta-red {
+            color: #d32f2f;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .specification {
+            background-image: url('images/IM4.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            width: 100%;
+            height: 700px;
+            padding: 20px;
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+
+            .row,
+            .row-reverse {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            p {
+                text-align: center;
+            }
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Left Column: Specs & Info */
+        .specs-column {
+            flex: 1.2;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            color: #111;
+            font-weight: 800;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+        }
+
+        .specs-list {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .specs-list li {
+            font-size: 1.05rem;
+            margin-bottom: 12px;
+            color: #444;
+            display: flex;
+            align-items: baseline;
+        }
+
+        .specs-list li::before {
+            content: "•";
+            color: #2e7d32;
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+
+        .specs-list strong {
+            color: #111;
+            min-width: 140px;
+            display: inline-block;
+        }
+
+        /* Use Cases Section */
+        .perfect-for-box {
+            background-color: #f4f9f4;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #2e7d32;
+            margin-bottom: 30px;
+        }
+
+        .perfect-for-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #2e7d32;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .tag-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag {
+            background: #ffffff;
+            color: #444;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border: 1px solid #e0e0e0;
+        }
+
+        /* Action Button */
+        .cta-button {
+            display: inline-block;
+            background-color: #d32f2f;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 14px 28px;
+            font-weight: bold;
+            border-radius: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: background 0.2s ease;
+            box-shadow: 0 4px 10px rgba(211, 47, 47, 0.3);
+        }
+
+        .cta-button:hover {
+            background-color: #b71c1c;
+        }
+
+        /* Right Column: Images Showcase */
+        .image-column {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .image-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 8px;
+        }
+
+        .footnote {
+            font-size: 0.8rem;
+            color: #666;
+            font-style: italic;
+            text-align: right;
+            width: 100%;
+            max-width: 450px;
+            margin-top: -10px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+
+            .section-container {
+                flex-direction: column;
+                padding: 20px;
+            }
+
+            .specs-list li {
+                display: block;
+                margin-bottom: 18px;
+            }
+
+            .specs-list strong {
+                display: block;
+                color: #111;
+                margin-bottom: 4px;
+            }
+
+            .tag-container {
+                justify-content: center;
+            }
+
+            .image-column {
+                width: 100%;
+            }
+
+            .image-wrapper {
+                max-width: 320px;
+            }
+        }
+
+        /* Specifications Section Container */
+        .specification1 {
+            background-color: #fafafa;
+            width: 100%;
+            padding: 50px 40px;
+            border-radius: 8px;
+            text-align: left;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.02);
+        }
+
+        .specification1 h2 {
+            text-align: center;
+            text-transform: uppercase;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: #111;
+        }
+
+        .specification1 h3 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 1rem;
+            color: #666;
+        }
+
+        /* Specs Layout Grid */
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0 60px;
+        }
+
+        /* Table Style Formatting */
+        .spec-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 0.95rem;
+        }
+
+        .spec-label {
+            font-weight: 600;
+            color: #d32f2f;
+        }
+
+        .spec-value {
+            font-weight: 500;
+            color: #222;
+            text-align: right;
+        }
+
+        .specs-footnote {
+            margin-top: 30px;
+            font-size: 0.8rem;
+            color: #777;
+            font-style: italic;
+            text-align: left;
+        }
+
+        /* Responsive Grid Breakdown */
+        @media (max-width: 900px) {
+            .specs-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .specification1 {
+                padding: 30px 20px;
+            }
+        }
+
+        /* Footer Base Styling */
+        .site-footer {
+            background-color: #0b0c10;
+            color: #ffffff;
+            padding: 60px 20px 20px 20px;
+            width: 100%;
+            margin-top: 80px;
+            border-top: 3px solid #d32f2f;
+        }
+
+        .footer-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+        }
+
+        /* Typography & Layout for Left Column */
+        .footer-info {
+            flex: 1;
+            max-width: 600px;
+        }
+
+        .footer-info h2 {
+            color: #ffffff;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-info h2::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 100%;
+            height: 2px;
+            background-color: #ffffff;
+        }
+
+        /* Contact Details Realignment */
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .contact-item .icon {
+            font-size: 1.2rem;
+            line-height: 1.5;
+        }
+
+        .contact-text,
+        .contact-text p {
+            font-size: 1rem;
+            color: #e0e0e0;
+            text-align: left;
+            margin: 0;
+        }
+
+        .contact-text a {
+            color: #ffffff;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .contact-text a:hover {
+            color: #d32f2f;
+        }
+
+        /* Right Side Logo Frame */
+        .footer-logo-area {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+        .footer-logo {
+            max-width: 380px;
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        /* Copyright Row */
+        .footer-bottom {
+            max-width: 1100px;
+            margin: 40px auto 0 auto;
+            padding-top: 20px;
+            border-top: 1px solid #22252a;
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            font-size: 0.85rem;
+            color: #666;
+            text-align: center;
+        }
+
+        /* Responsive Scaling for Mobile Screens */
+        @media (max-width: 768px) {
+            .footer-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 50px;
+            }
+
+            .footer-info {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .contact-item {
+                flex-direction: column;
+                align-items: center;
+                gap: 5px;
+            }
+
+            .contact-text {
+                text-align: center;
+            }
+
+            .footer-logo-area {
+                justify-content: center;
+                width: 100%;
+            }
+
+            .footer-logo {
+                max-width: 280px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main" style="position: relative;">
+        <div class="first"></div>
+
+        <div class="container">
+            <section class="row">
+                <div class="col-text">
+                    <h1>Continuous Product Improvement Is Our Power Mantra.</h1>
+                    <p><span class="brand-highlight">SMART EV INDIA</span>, we are driving the future of transportation
+                        with our innovative electric commercial <strong>3-wheelers SMART EV</strong>. Proudly Made in
+                        India, our vehicles combine superior quality, affordability, and eco-friendly technology to meet
+                        the diverse needs of our countrymen.</p>
+                    <p>Our mission is to revolutionize the way India moves by providing accessible, sustainable
+                        transportation solutions that empower every driver. We believe in building a cleaner, greener
+                        future while supporting local manufacturing and communities across the nation.</p>
+                    <p>Join us on our journey towards a sustainable, self-reliant India with Smart Ev Works. Together,
+                        we're not just changing how we ride, we're transforming the future of Indian mobility.</p>
+                    <p class="tagline">Proudly Indian, Powerfully Yours.</p>
+                </div>
+                <div class="col-image">
+                    <img src="images/img2.jpg" alt="Smart EV 3-wheeler loader with driver">
+                </div>
+            </section>
+
+            <section class="row row-reverse">
+                <div class="col-text">
+                    <h2>Join the Electric Revolution</h2>
+                    <h3>Ready to Make the Switch?</h3>
+                    <p>The future of Indian transportation is here, and it's electric. SMART EV INDIA invites you to be
+                        part of this exciting journey towards a cleaner, more sustainable India. Explore smart ev 3
+                        wheeler.</p>
+                    <p class="cta-red">Discover our flagship electric Loader 3-wheeler Smart Ev and find the perfect
+                        model for your needs.</p>
+                </div>
+                <div class="col-image">
+                    <img src="images/img3.jpg" alt="Ride with a purpose poster">
+                </div>
+            </section>
+
+            <div class="col-text">
+                <h2>Specifications</h2>
+                <div class="specification"></div>
+            </div>
+
+            <div class="section-container">
+                <div class="specs-column">
+                    <h2 class="section-title">Why Choose Smart EV India</h2>
+
+                    <ul class="specs-list">
+                        <li><strong>Trolley Size:</strong> 38" x 42"</li>
+                        <li><strong>Customization:</strong> Modifications as per requirements*</li>
+                        <li><strong>Wheel Size:</strong> 12-inch durable wheels</li>
+                        <li><strong>Build:</strong> Heavy chassis and robust body structure</li>
+                        <li><strong>Suspension:</strong> Heavy-duty suspension for commercial loads</li>
+                        <li><strong>Battery:</strong> High-capacity 60V Lithium battery</li>
+                    </ul>
+
+                    <div class="perfect-for-box">
+                        <div class="perfect-for-title">Perfect For:</div>
+                        <div class="tag-container">
+                            <span class="tag">Warehouses</span>
+                            <span class="tag">Industrial Campuses</span>
+                            <span class="tag">Delivery Operations</span>
+                            <span class="tag">Factories</span>
+                            <span class="tag">Logistics Hubs</span>
+                        </div>
+                    </div>
+
+                    <a href="https://forms.gle/DRPadw89GgAX8Qyp7" class="cta-button">Book Your E-Bike Today!</a>
+                </div>
+
+                <div class="image-column">
+                    <div class="image-wrapper">
+                        <img src="images/e_riksha-removebg-preview-removebg-preview.png"
+                            alt="Smart EV White Loader 3-Wheeler">
+                    </div>
+
+                    <p class="footnote">* Modification done as per requirements</p>
+                </div>
+            </div>
+
+            <section class="row">
+                <div class="specification1">
+                    <h2>Technical Specifications</h2>
+                    <h3>Powering your business with robust engineering and smart technology</h3>
+
+                    <div class="specs-grid">
+                        <div>
+                            <div class="spec-item">
+                                <span class="spec-label">Motor Type</span>
+                                <span class="spec-value">PMSM Motor</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Max Power</span>
+                                <span class="spec-value">1500 Watt</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Motor Voltage</span>
+                                <span class="spec-value">60V</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Differential Size</span>
+                                <span class="spec-value">33 Inch</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Battery Type</span>
+                                <span class="spec-value">Lithium-ion</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Battery Voltage</span>
+                                <span class="spec-value">60V</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Battery Power</span>
+                                <span class="spec-value">40 AH / 50 AH*</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Battery Rating</span>
+                                <span class="spec-value">IP67 Water/Dust Proof</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Battery BMS</span>
+                                <span class="spec-value">Smart BMS</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Battery Cells</span>
+                                <span class="spec-value">Cylindrical Cell</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Battery Casing</span>
+                                <span class="spec-value">Metallic</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Charging Rating</span>
+                                <span class="spec-value">10 AMPS</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">External Charging Port</span>
+                                <span class="spec-value">Yes</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Charging Time</span>
+                                <span class="spec-value">3 to 4 Hours*</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Battery Warranty</span>
+                                <span class="spec-value">2 + 1 Year Warranty*</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="spec-item">
+                                <span class="spec-label">Max Speed</span>
+                                <span class="spec-value">25 km/h</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Climbing Capacity</span>
+                                <span class="spec-value">8° Gradeability</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Payload Capacity</span>
+                                <span class="spec-value">310 kg</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Storage Size</span>
+                                <span class="spec-value">38" x 42"</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Front Suspension</span>
+                                <span class="spec-value">Telescopic</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Rear Suspension</span>
+                                <span class="spec-value">Parabolic Leaf Suspension</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Throttle Type</span>
+                                <span class="spec-value">Twist Throttle</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Brakes</span>
+                                <span class="spec-value">Front Drum / Rear Drum</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Tyre Size</span>
+                                <span class="spec-value">90-90-12</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Wheel / Rim Type</span>
+                                <span class="spec-value">MS Rim</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Anti Theft Protection</span>
+                                <span class="spec-value">Smart Lock Available</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Remote Start</span>
+                                <span class="spec-value">Available</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Power Cut Off System</span>
+                                <span class="spec-value">Available</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Hand Brake</span>
+                                <span class="spec-value">Available</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Available Colours</span>
+                                <span class="spec-value">White, Black</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="specs-footnote">* T&C Apply. Battery configurations and charging performance may vary
+                        based on usage conditions.</p>
+                </div>
+            </section>
+        </div>
+
+        <footer class="site-footer">
+            <div class="footer-container">
+                <div class="footer-info" id="footer-info">
+                    <h2>Contact Us</h2>
+
+                    <div class="contact-item">
+                        <span class="icon">📞</span>
+                        <div class="contact-text">
+                            <a href="tel:+919022164019">9022164019</a> /
+                            <a href="tel:+918009925932">8009925932</a> /
+                            <a href="tel:+917756883057">7756883057</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <span class="icon">✉</span>
+                        <div class="contact-text">
+                            <a href="mailto:indiasmartev@gmail.com">indiasmartev@gmail.com</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <span class="icon">📍</span>
+                        <div class="contact-text">
+                            <p>Jabar Pada, P.O. Pelhar, W.E. Highway,<br>
+                                Nallasopara (East), Dist. Palghar - 401208.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-logo-area">
+                    <img src="images/logo.png" alt="Smart EV India Logo" class="footer-logo">
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Smart EV India. All Rights Reserved.</p>
+            </div>
+        </footer>
+    </div>
+</body>
+
+</html>
